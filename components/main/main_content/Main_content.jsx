@@ -22,33 +22,51 @@ const Main_content = () => {
       <div className="w-full mt-7 grid grid-cols-3 gap-6">
         <Single_hotel_post
           image="/hotel_post1.jpg"
-          room_type="5"
+          totalRoom="5"
           amount="276"
+          guests="4"
+          bed="2"
+          title="Hidden Quill, USA"
         />
         <Single_hotel_post
           image="/hotel_post2.jpg"
-          room_type="2"
+          totalRoom="2"
           amount="553"
+          guests="5"
+          bed="3"
+          title="New Jersey, All along"
         />
         <Single_hotel_post
           image="/hotel_post3.jpg"
-          room_type="1"
+          totalRoom="1"
           amount="261"
+          guests="7"
+          bed="4"
+          title="Arm Strong lady Gaga"
         />
         <Single_hotel_post
           image="/hotel_post4.jpg"
-          room_type="6"
+          totalRoom="6"
           amount="721"
+          guests="3"
+          bed="1"
+          title="Supernova I'm UchkaBnoHo"
         />
         <Single_hotel_post
           image="/hotel_post5.jpg"
-          room_type="4"
+          totalRoom="4"
           amount="224"
+          guests="4"
+          bed="2"
+          title="Little nightmare ||| - Part 1"
         />
         <Single_hotel_post
           image="/hotel_post6.jpg"
-          room_type="3"
+          totalRoom="3"
           amount="632"
+          guests="7"
+          bed="5"
+          title="Days Gone, Red Dead Redemption"
         />
       </div>
     </>
