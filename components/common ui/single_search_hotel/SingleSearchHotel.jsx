@@ -13,7 +13,7 @@ const SingleSearchHotel = ({
   title,
 }) => {
   return (
-    <div className="border-y relative border-gray-200 py-6 flex gap-5 cursor-pointer">
+    <div className="border-y relative border-gray-200 py-6 flex gap-5 cursor-pointer hover:shadow-lg duration-200">
       <div className="p-2 rounded-full absolute top-3 right-3 z-40 border cursor-pointer">
         <IoIosHeartEmpty size={18} />
       </div>

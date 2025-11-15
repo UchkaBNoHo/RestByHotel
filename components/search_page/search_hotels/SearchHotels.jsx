@@ -1,8 +1,10 @@
 "use client";
 
 import SingleSearchHotel from "@/components/common ui/single_search_hotel/SingleSearchHotel";
+import HotelMap from "@/components/map/HotelMap";
 import { useState } from "react";
 import { CiMap } from "react-icons/ci";
+import { MdOutlineCancel } from "react-icons/md";
 
 const SearchHotels = () => {
   const [showSidebar, setShowSidebar] = useState(false);
@@ -11,7 +13,7 @@ const SearchHotels = () => {
       <div className="flex items-center justify-between">
         <p className="text-[16px] pt-8 pb-6">94 hotels found</p>
         <div
-          className="flex items-center gap-2.5 px-5 py-2.5 rounded-lg border border-gray-400 cursor-pointer"
+          className="flex items-center gap-2.5 px-5 py-2.5 rounded-lg border border-gray-400 cursor-pointer hover:shadow-lg duration-200"
           onClick={() => setShowSidebar(true)}
         >
           <CiMap size={21} />
@@ -76,13 +78,22 @@ const SearchHotels = () => {
         ></div>
       )}
       <div
-        className={`fixed z-50 right-0 top-0 bottom-0 w-[600px] bg-gray-400 ${
+        className={`fixed z-50 right-0 top-0 bottom-0 w-[600px] px-4 bg-[#fffefa] transition-transform duration-200 ease-in ${
           showSidebar ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <div className="flex justify-between items-center">
-          <h2>Map</h2>
-          <button onClick={() => setShowSidebar(false)}>X</button>
+        <div className="flex items-center justify-between py-2.5 border-b border-gray-200">
+          <h2 className="text-[17px]">Map</h2>
+          <div
+            className="flex items-center gap-2.5 px-5 py-2.5 rounded-lg border border-gray-400 cursor-pointer hover:shadow-lg duration-200"
+            onClick={() => setShowSidebar(false)}
+          >
+            <MdOutlineCancel size={21} />
+            <p className="text-[16px]">Close maps</p>
+          </div>
+        </div>
+        <div className="w-full py-5 rounded-lg outline-none h-[calc(100vh-60px)]">
+          <HotelMap />
         </div>
       </div>
     </div>

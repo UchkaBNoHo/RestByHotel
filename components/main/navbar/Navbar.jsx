@@ -22,7 +22,7 @@ const Navbar = () => {
           About Us
         </Link>
         <Link
-          href={"#"}
+          href={"/hotel_search"}
           className="text-[0.9rem] font-medium py-5 hover:text-[#4f9c07] duration-60 ease-in"
         >
           Property List
