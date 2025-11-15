@@ -7,7 +7,7 @@ import { CiMap } from "react-icons/ci";
 import { MdOutlineCancel } from "react-icons/md";
 
 const HotelMap = dynamic(() => import("@/components/map/HotelMap"), {
-  ssr: "false",
+  ssr: false,
 });
 
 const SearchHotels = () => {

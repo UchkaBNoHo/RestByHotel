@@ -4,13 +4,18 @@ import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import Leaflet from "leaflet";
 
-const positionIcon = new Leaflet.Icon({
-  iconUrl: "/mraker-icon.png",
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-});
+let positionIcon;
+
+if (typeof window !== "undefined") {
+  positionIcon = new Leaflet.Icon({
+    iconUrl: "/mraker-icon.png",
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+  });
+}
 
 const HotelMap = () => {
+  if (typeof window === "undefined") return null;
   return (
     <MapContainer
       center={[47.9212, 106.9186]}
