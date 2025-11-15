@@ -1,10 +1,14 @@
 "use client";
 
 import SingleSearchHotel from "@/components/common ui/single_search_hotel/SingleSearchHotel";
-import HotelMap from "@/components/map/HotelMap";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { CiMap } from "react-icons/ci";
 import { MdOutlineCancel } from "react-icons/md";
+
+const HotelMap = dynamic(() => import("@/components/map/HotelMap"), {
+  ssr: "false",
+});
 
 const SearchHotels = () => {
   const [showSidebar, setShowSidebar] = useState(false);
