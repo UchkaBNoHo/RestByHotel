@@ -1,9 +1,40 @@
+"use client";
+
+import axios from "axios";
 import Image from "next/image";
+import { useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
 import { RiHotelFill } from "react-icons/ri";
 
 const Login = () => {
+  const [data, setData] = useState({
+    email: "",
+    password: "",
+  });
+  // console.log(data);
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+
+    if (!data.email || !data.password) {
+      return toast.error("email or password is required!");
+    }
+
+    if (!data.email.includes("@")) {
+      return toast.error("email is not valid!");
+    }
+
+    await axios
+      .post("http://localhost:3000/api/login", {
+        data,
+      })
+      .then((response) => console.log(response))
+      .catch((error) => toast.error(error.response.data.message));
+  };
+
   return (
     <div className="flex max-w-[1488px] h-screen">
+      <Toaster position="top-center" reverseOrder={false} />
       <div className="w-[56%] relative">
         <Image
           fill
@@ -46,18 +77,35 @@ const Login = () => {
               name="email"
               className="border border-gray-400 py-2.5 px-3.5 rounded-lg mb-5"
               placeholder="Email"
+              value={data.email}
+              onChange={(e) =>
+                setData((prev) => ({
+                  ...prev,
+                  email: e.target.value,
+                }))
+              }
             />
             <label htmlFor="email" className="text-[14px] mb-1.5">
               Password
             </label>
             <input
-              type="text"
+              type="password"
               name="password"
               className="border border-gray-400 py-2.5 px-3.5 rounded-md"
               placeholder="Password"
+              value={data.password}
+              onChange={(e) =>
+                setData((prev) => ({
+                  ...prev,
+                  password: e.target.value,
+                }))
+              }
             />
           </div>
-          <button className="w-full py-3 bg-black cursor-pointer hover:bg-gray-800">
+          <button
+            className="w-full py-3 bg-black cursor-pointer hover:bg-gray-800"
+            onClick={handleLogin}
+          >
             <span className="text-[#fffefa]">Login</span>
           </button>
         </form>

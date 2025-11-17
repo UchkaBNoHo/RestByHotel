@@ -35,12 +35,18 @@ const Navbar = () => {
         </Link>
       </ul>
       <div className="flex justify-center items-center gap-2">
-        <button className="rounded-3xl border border-[#ace17b] px-6 py-2.5 text-[0.9rem] cursor-pointer hover:bg-[#ace17b] hover:text-[#fffefa] duration-100 ease-in">
+        <Link
+          href={"/login"}
+          className="rounded-3xl border border-[#ace17b] px-6 py-2.5 text-[0.9rem] cursor-pointer hover:bg-[#ace17b] hover:text-[#fffefa] duration-100 ease-in"
+        >
           Log in
-        </button>
-        <button className="rounded-3xl px-6 py-2.5 text-[0.9rem] bg-[#292723] border text-white cursor-pointer hover:bg-[#fffefa] hover:text-[#292723] hover:border duration-100 ease-in">
+        </Link>
+        <Link
+          href={"/register"}
+          className="rounded-3xl px-6 py-2.5 text-[0.9rem] bg-[#292723] border text-white cursor-pointer hover:bg-[#fffefa] hover:text-[#292723] hover:border duration-100 ease-in"
+        >
           Register
-        </button>
+        </Link>
       </div>
     </nav>
   );

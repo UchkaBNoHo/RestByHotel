@@ -15,7 +15,7 @@ import { PiThermometerHotThin } from "react-icons/pi";
 
 const SideFilter = () => {
   return (
-    <div className="w-[30%] max-lg:w-full">
+    <div className="w-[30%] max-lg:w-full mt-7 sticky top-6 overflow-y-scroll h-screen pr-6">
       <div className="flex justify-between items-center">
         <h1 className="font-medium text-2xl">Filters</h1>
         <span className="text-[#8f8f8f] text-3.5">Filter</span>
@@ -70,6 +70,228 @@ const SideFilter = () => {
               <option value="hostel">Hostel</option>
               <option value="guest">Guest House</option>
             </select>
+          </div>
+        </div>
+        <div className="mt-8 max-md:mt-4">
+          <h2 className="font-medium">Conveniences</h2>
+          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-2">
+            <input type="checkbox" name="WiFi" id="WiFi" className="hidden" />
+            <label
+              htmlFor="WiFi"
+              className="flex justify-center items-center gap-2 px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer border-[0.6px]"
+            >
+              <CiWifiOn className="text-[18px] text-[#8f8f8f]" />
+              <span className="">WiFi</span>
+            </label>
+            <input
+              type="checkbox"
+              name="in the woods"
+              id="in the woods"
+              className="hidden"
+            />
+            <label
+              htmlFor="in the woods"
+              className="flex justify-center items-center gap-2 px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer border-[0.6px]"
+            >
+              <CiWifiOn className="text-[18px] text-[#8f8f8f]" />
+              <span className="">in the woods</span>
+            </label>
+            <input type="checkbox" name="Pool" id="Pool" className="hidden" />
+            <label
+              htmlFor="Pool"
+              className="flex justify-center items-center gap-2 px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer border"
+            >
+              <CiWifiOn className="text-[18px] text-[#8f8f8f]" />
+              <span className="">Pool</span>
+            </label>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiDogThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Dog Friendly</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiTelevisionSimpleThin className="text-[18px] text-[#8f8f8f]" />
+              <span>TV</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiEyeThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Mountain view</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiSnowflakeThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Air conditioning</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiBathtubThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Bath</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiWavesThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Lakes & Rivers</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiFlowerTulipThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Backyard</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiCarThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Free parking</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <LiaBathSolid className="text-[18px] text-[#8f8f8f]" />
+              <span>Hot water</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiThermometerHotThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Temperature</span>
+            </div>
+          </div>
+        </div>
+        <div className="mt-8 max-md:mt-4">
+          <h2 className="font-medium">Conveniences</h2>
+          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-2">
+            <input type="checkbox" name="WiFi" id="WiFi" className="hidden" />
+            <label
+              htmlFor="WiFi"
+              className="flex justify-center items-center gap-2 px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer border-[0.6px]"
+            >
+              <CiWifiOn className="text-[18px] text-[#8f8f8f]" />
+              <span className="">WiFi</span>
+            </label>
+            <input
+              type="checkbox"
+              name="in the woods"
+              id="in the woods"
+              className="hidden"
+            />
+            <label
+              htmlFor="in the woods"
+              className="flex justify-center items-center gap-2 px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer border-[0.6px]"
+            >
+              <CiWifiOn className="text-[18px] text-[#8f8f8f]" />
+              <span className="">in the woods</span>
+            </label>
+            <input type="checkbox" name="Pool" id="Pool" className="hidden" />
+            <label
+              htmlFor="Pool"
+              className="flex justify-center items-center gap-2 px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer border"
+            >
+              <CiWifiOn className="text-[18px] text-[#8f8f8f]" />
+              <span className="">Pool</span>
+            </label>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiDogThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Dog Friendly</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiTelevisionSimpleThin className="text-[18px] text-[#8f8f8f]" />
+              <span>TV</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiEyeThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Mountain view</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiSnowflakeThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Air conditioning</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiBathtubThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Bath</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiWavesThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Lakes & Rivers</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiFlowerTulipThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Backyard</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiCarThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Free parking</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <LiaBathSolid className="text-[18px] text-[#8f8f8f]" />
+              <span>Hot water</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiThermometerHotThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Temperature</span>
+            </div>
+          </div>
+        </div>
+        <div className="mt-8 max-md:mt-4">
+          <h2 className="font-medium">Conveniences</h2>
+          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-2">
+            <input type="checkbox" name="WiFi" id="WiFi" className="hidden" />
+            <label
+              htmlFor="WiFi"
+              className="flex justify-center items-center gap-2 px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer border-[0.6px]"
+            >
+              <CiWifiOn className="text-[18px] text-[#8f8f8f]" />
+              <span className="">WiFi</span>
+            </label>
+            <input
+              type="checkbox"
+              name="in the woods"
+              id="in the woods"
+              className="hidden"
+            />
+            <label
+              htmlFor="in the woods"
+              className="flex justify-center items-center gap-2 px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer border-[0.6px]"
+            >
+              <CiWifiOn className="text-[18px] text-[#8f8f8f]" />
+              <span className="">in the woods</span>
+            </label>
+            <input type="checkbox" name="Pool" id="Pool" className="hidden" />
+            <label
+              htmlFor="Pool"
+              className="flex justify-center items-center gap-2 px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer border"
+            >
+              <CiWifiOn className="text-[18px] text-[#8f8f8f]" />
+              <span className="">Pool</span>
+            </label>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiDogThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Dog Friendly</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiTelevisionSimpleThin className="text-[18px] text-[#8f8f8f]" />
+              <span>TV</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiEyeThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Mountain view</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiSnowflakeThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Air conditioning</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiBathtubThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Bath</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiWavesThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Lakes & Rivers</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiFlowerTulipThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Backyard</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiCarThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Free parking</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <LiaBathSolid className="text-[18px] text-[#8f8f8f]" />
+              <span>Hot water</span>
+            </div>
+            <div className="flex gap-2 items-center px-4 py-3 rounded-xl cshadow hover:shadow-lg duration-200 cursor-pointer">
+              <PiThermometerHotThin className="text-[18px] text-[#8f8f8f]" />
+              <span>Temperature</span>
+            </div>
           </div>
         </div>
         <div className="mt-8 max-md:mt-4">

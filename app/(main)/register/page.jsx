@@ -1,9 +1,58 @@
+"use client";
+
+import axios from "axios";
 import Image from "next/image";
+import { useEffect, useState } from "react";
+import toast, { Toaster, ToastIcon } from "react-hot-toast";
 import { RiHotelFill } from "react-icons/ri";
 
 const Register = () => {
+  const [data, setData] = useState({
+    username: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+
+    if (
+      !data.username ||
+      !data.email ||
+      !data.password ||
+      !data.confirmPassword
+    ) {
+      return toast.error("Бүх утгаа оруулна уу!");
+    }
+
+    if (data.password !== data.confirmPassword) {
+      return toast.error("Нууц үг болон давтан нууц үг ижил байх ёстой!");
+    }
+
+    if (!data.email.includes("@")) {
+      return toast.error("Имайл буруу байна");
+    }
+
+    try {
+      const response = await axios.post("http://localhost:3000/api/register", {
+        data,
+      });
+      console.log(response);
+
+      if (response.status !== 200) {
+        toast.error(response.data.message);
+      }
+
+      toast.success("Амжилттай бүртгүүллээ");
+    } catch (error) {
+      return toast.error(error?.response?.data?.message);
+    }
+  };
+
   return (
     <div className="flex max-w-[1488px] h-screen">
+      <Toaster position="top-center" reverseOrder={false} />
       <div className="w-[56%] relative">
         <Image
           fill
@@ -39,14 +88,21 @@ const Register = () => {
         {/* Form section */}
         <form className="w-full px-24">
           <div className="flex flex-col mt-7">
-            <label htmlFor="fullname" className="text-[14px] mb-1.5">
-              Full Name
+            <label htmlFor="username" className="text-[14px] mb-1.5">
+              UserName
             </label>
             <input
               type="text"
-              name="fullname"
+              name="username"
               className="border border-gray-400 py-2.5 px-3.5 rounded-lg mb-5"
               placeholder="Full Name"
+              value={data.username}
+              onChange={(e) =>
+                setData((prev) => ({
+                  ...prev,
+                  username: e.target.value,
+                }))
+              }
             />
             <label htmlFor="email" className="text-[14px] mb-1.5">
               Your Email
@@ -56,6 +112,13 @@ const Register = () => {
               name="email"
               className="border border-gray-400 py-2.5 px-3.5 rounded-lg mb-5"
               placeholder="Email"
+              value={data.email}
+              onChange={(e) =>
+                setData((prev) => ({
+                  ...prev,
+                  email: e.target.value,
+                }))
+              }
             />
           </div>
           <div className="flex justify-between mb-7">
@@ -64,10 +127,17 @@ const Register = () => {
                 Password
               </label>
               <input
-                type="text"
+                type="password"
                 name="password"
                 className="border border-gray-400 py-2.5 px-3.5 rounded-md"
                 placeholder="Password"
+                value={data.password}
+                onChange={(e) =>
+                  setData((prev) => ({
+                    ...prev,
+                    password: e.target.value,
+                  }))
+                }
               />
             </div>
             <div className="flex flex-col gap-1">
@@ -75,14 +145,24 @@ const Register = () => {
                 Confirm Password
               </label>
               <input
-                type="text"
+                type="password"
                 name="confirmPassword"
                 className="border border-gray-400 py-2.5 px-3.5 rounded-md"
                 placeholder="Confirm Password"
+                value={data.confirmPassword}
+                onChange={(e) =>
+                  setData((prev) => ({
+                    ...prev,
+                    confirmPassword: e.target.value,
+                  }))
+                }
               />
             </div>
           </div>
-          <button className="w-full py-3 bg-black cursor-pointer hover:bg-gray-800">
+          <button
+            className="w-full py-3 bg-black cursor-pointer hover:bg-gray-800"
+            onClick={handleRegister}
+          >
             <span className="text-[#fffefa]">Register</span>
           </button>
         </form>
