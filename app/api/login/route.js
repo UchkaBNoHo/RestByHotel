@@ -13,12 +13,19 @@ export async function POST(req) {
     // console.log(data.email, data.password);
     // console.log(req);
 
+    if (!data.email.includes("@")) {
+      return NextResponse.json(
+        { error: "Имайл буруу байна!" },
+        { status: 400 }
+      );
+    }
+
     const user = await userModel.findOne({ email: data.email });
 
     // DB-д тухайн email бүртгэлтэй эсэхийг шалгана
     if (!user) {
       return NextResponse.json(
-        { message: "Имэйл бүртгэлгүй байна!" },
+        { error: "Имэйл бүртгэлгүй байна!" },
         { status: 400 }
       );
     }
@@ -28,7 +35,7 @@ export async function POST(req) {
 
     if (!isValid) {
       return NextResponse.json(
-        { message: "Нууц үг эсвэл имэйл буруу байна!" },
+        { error: "Нууц үг эсвэл имэйл буруу байна!" },
         { status: 400 }
       );
     }

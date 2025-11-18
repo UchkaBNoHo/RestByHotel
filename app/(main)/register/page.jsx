@@ -35,18 +35,21 @@ const Register = () => {
     }
 
     try {
-      const response = await axios.post("http://localhost:3000/api/register", {
-        data,
-      });
+      const response = await axios.post(
+        "http://localhost:3000/api/register",
+        {
+          data,
+        },
+        {
+          withCredentials: true,
+        }
+      );
       console.log(response);
-
-      if (response.status !== 200) {
-        toast.error(response.data.message);
-      }
 
       toast.success("Амжилттай бүртгүүллээ");
     } catch (error) {
-      return toast.error(error?.response?.data?.message);
+      console.log(error);
+      toast.error(error?.response?.data?.message || "Алдаа гарлаа");
     }
   };
 

@@ -27,7 +27,7 @@ const User = new mongoose.Schema(
       type: String,
       default: "/hotel_post3.jpg",
     },
-    role: [{ type: String, default: "user" }],
+    role: { type: String, default: "user" },
     lovedHotels: [
       {
         type: mongoose.Schema.Types.ObjectId,

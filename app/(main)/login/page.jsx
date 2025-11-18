@@ -20,18 +20,25 @@ const Login = () => {
       return toast.error("email or password is required!");
     }
 
-    if (!data.email.includes("@")) {
-      return toast.error("email is not valid!");
+    // if (!data.email.includes("@")) {
+    //   return toast.error("email is not valid!");
+    // }
+
+    try {
+      const response = await axios.post(
+        "http://localhost:3000/api/login",
+        {
+          data,
+        },
+        { withCredentials: true }
+      );
+
+      // console.log(response);
+    } catch (error) {
+      // console.log(error.response.data.error);
+      return toast.error(error?.response?.data?.error);
     }
-
-    await axios
-      .post("http://localhost:3000/api/login", {
-        data,
-      })
-      .then((response) => console.log(response))
-      .catch((error) => toast.error(error.response.data.message));
   };
-
   return (
     <div className="flex max-w-[1488px] h-screen">
       <Toaster position="top-center" reverseOrder={false} />

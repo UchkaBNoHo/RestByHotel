@@ -27,9 +27,13 @@ export async function POST(req) {
       password: hashedPassword,
     });
 
-    const token = jwt.sign({ userId: newUser._id }, process.env.JWT_SECRET, {
-      expiresIn: "10d",
-    });
+    const token = jwt.sign(
+      { userId: newUser._id, userRole: newUser.role },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "10d",
+      }
+    );
 
     const cookieAwait = await cookies();
 
