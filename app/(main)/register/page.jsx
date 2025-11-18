@@ -49,7 +49,7 @@ const Register = () => {
       toast.success("Амжилттай бүртгүүллээ");
     } catch (error) {
       console.log(error);
-      toast.error(error?.response?.data?.message || "Алдаа гарлаа");
+      toast.error(error?.response?.data?.error || "Алдаа гарлаа");
     }
   };
 

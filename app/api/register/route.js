@@ -14,7 +14,7 @@ export async function POST(req) {
     const user = await userModel.findOne({ email: data.email });
     if (user) {
       return NextResponse.json(
-        { message: "Email burtgeltei baina!" },
+        { error: "Email burtgeltei baina!" },
         { status: 400 }
       );
     }

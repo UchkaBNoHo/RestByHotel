@@ -8,6 +8,7 @@ import bcrypt from "bcryptjs";
 
 export async function POST(req) {
   await connectDB();
+
   try {
     const { data } = await req.json();
     // console.log(data.email, data.password);
